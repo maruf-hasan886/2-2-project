@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -13,8 +13,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const images = ["/hall%202.jpeg"];
 
 const features = [
   {
@@ -72,47 +70,22 @@ const stats = [
 ];
 
 export default function Home() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (images.length <= 1) return;
-    const t = setInterval(() => {
-      setIndex((i) => (i + 1) % images.length);
-    }, 5000);
-    return () => clearInterval(t);
-  }, []);
-
   return (
     <div className="min-h-screen">
-      {/* Hero with slideshow background */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={index}
-              src={images[index]}
-              alt={`Hall ${index + 1}`}
-              className="absolute inset-0 w-full h-full object-cover"
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 1 }}
-            />
-          </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/30" />
-        </div>
+      {/* Hero with video background */}
+      <section className="relative overflow-hidden min-h-[110vh]">
+        <video
+  src="/videos/home-video.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="absolute inset-0 w-full h-full object-cover"
+  onLoadedData={(e) => e.currentTarget.play()} 
+/>
+        <div className="absolute inset-0 bg-black/40" /> {/* overlay for text visibility */}
 
-        <div className="container mx-auto px-4 relative z-10 min-h-[72vh] flex flex-col items-center justify-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
-          >
-            <Sparkles className="w-4 h-4 text-white" />
-            Modern Hall Management System
-          </motion.div>
-
+        <div className="container mx-auto px-4 relative z-10 flex flex-col items-center justify-center text-center min-h-[72vh]">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,16 +94,6 @@ export default function Home() {
           >
             Welcome to <span className="text-gradient">JU Hall Management</span>
           </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-black font-medium mb-8 max-w-2xl mx-auto bg-white/80 px-6 py-4 rounded-lg backdrop-blur-sm"
-          >
-            A comprehensive digital solution for managing university hall accommodations.
-            Track rooms, manage students, handle emergencies, and more — all in one place.
-          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -196,9 +159,13 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: index * 0.12 }}
                 className="relative overflow-hidden rounded-2xl p-6 transform transition-all hover:scale-[1.02] group bg-transparent"
               >
-                <div className={`absolute -inset-1 bg-gradient-to-br ${featureColors[index % featureColors.length]} opacity-90 blur-2xl scale-105 transform transition-transform duration-500 group-hover:scale-110`} />
+                <div
+                  className={`absolute -inset-1 bg-gradient-to-br ${featureColors[index % featureColors.length]} opacity-90 blur-2xl scale-105 transform transition-transform duration-500 group-hover:scale-110`}
+                />
                 <div className="relative z-10 bg-transparent">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-gradient-to-br ${featureColors[index % featureColors.length]} text-white shadow-lg transform transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6`}>
+                  <div
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-gradient-to-br ${featureColors[index % featureColors.length]} text-white shadow-lg transform transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6`}
+                  >
                     <feature.icon className="w-6 h-6 transition-transform duration-500 group-hover:rotate-12" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">{feature.title}</h3>
