@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Menu, X, Building2, LogOut, User, Shield, GraduationCap } from "lucide-react";
+import { Moon, Sun, Menu, X, LogOut, Shield, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -26,6 +26,7 @@ export function Navbar() {
   const [isDark, setIsDark] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout, isSupervisor } = useAuth();
@@ -44,9 +45,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -58,132 +57,120 @@ export function Navbar() {
     localStorage.setItem("theme", newTheme ? "dark" : "light");
   };
 
+  const noFocusRing =
+    "focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:outline-none";
+
+  const linkClasses = (path) =>
+    cn(
+      `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${noFocusRing}`,
+      isScrolled
+        ? "text-white hover:text-yellow-300 bg-transparent"
+        : "text-[#2e3b63] hover:text-primary bg-transparent",
+      location.pathname === path ? (isScrolled ? "text-yellow-300" : "text-primary") : ""
+    );
+
   return (
-    <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      isScrolled ? "bg-primary shadow-lg" : "bg-white shadow-none"
-    )}>
+    <nav
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        isScrolled ? "bg-[#2e3b63] shadow-lg h-14" : "bg-[#F0F0DB] h-16"
+      )}
+    >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-full">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <motion.div
-              whileHover={{ rotate: 10 }}
-              className={cn("p-2 rounded-lg", isScrolled ? "bg-white/20 text-white" : "bg-primary/10 text-primary")}
-            >
-              <Building2 className="w-6 h-6" />
-            </motion.div>
-            <span className={cn("font-bold text-xl", isScrolled ? "text-white" : "text-primary")}>JU Hall Management</span>
-          </Link>
+          <Link to="/" className={`flex items-center gap-2 group ${noFocusRing}`}>
+  <motion.div whileHover={{ scale: 1.05 }}>
+    <img
+      src="/banner.png"
+      className={cn(
+        "object-contain transition-all duration-300 drop-shadow-sm",
+        isScrolled ? "w-15 h-15" : "w-15 h-15"
+      )}
+    />
+  </motion.div>
+  <motion.span
+    className={cn(
+      "font-bold text-xl transition-all duration-300",
+      isScrolled ? "text-white text-lg" : "text-[#2e3b63] text-xl"
+    )}
+    whileHover={{ scale: 1.05 }}
+  >
+
+  </motion.span>
+</Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {isAuthenticated && navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={cn(
-                  "nav-link px-4 py-2 rounded-lg transition-all duration-200",
-                  location.pathname === link.path && "nav-link-active bg-primary/10",
-                  isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100"
-                )}
-              >
-                {link.name}
-              </Link>
-            ))}
+          <div className="hidden md:flex items-center gap-2">
+            {isAuthenticated &&
+              navLinks.map((link) => (
+                <Link key={link.path} to={link.path} className={linkClasses(link.path)}>
+                  {link.name}
+                </Link>
+              ))}
+
             {isAuthenticated && (
-              <Link
-                to="/payments"
-                className={cn(
-                  "nav-link px-4 py-2 rounded-lg transition-all duration-200",
-                  location.pathname === "/payments" && "nav-link-active bg-primary/10",
-                  isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100"
-                )}
-              >
+              <Link to="/payments" className={linkClasses("/payments")}>
                 Payments
               </Link>
             )}
-            {isAuthenticated && (
-              <Link
-                to="/notices"
-                className={cn(
-                  "nav-link px-4 py-2 rounded-lg transition-all duration-200",
-                  location.pathname === "/notices" && "nav-link-active bg-primary/10",
-                  isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100"
-                )}
-              >
+
+            {isAuthenticated && isSupervisor && (
+              <Link to="/notices" className={linkClasses("/notices")}>
                 Notices
               </Link>
             )}
           </div>
 
           {/* Right Side */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {/* Theme Toggle */}
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={toggleTheme}
-              className={cn("p-2 rounded-lg transition-colors", isScrolled ? "bg-white/20 hover:bg-white/30" : "bg-gray-100 hover:bg-gray-200")}
-              aria-label="Toggle theme"
+              className={`p-2 rounded-lg transition-all bg-secondary ${noFocusRing}`}
             >
-              <AnimatePresence mode="wait">
-                {isDark ? (
-                  <motion.div
-                    key="sun"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Sun className={cn("w-5 h-5", isScrolled ? "text-yellow-300" : "text-warning")} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="moon"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Moon className={cn("w-5 h-5", isScrolled ? "text-white" : "text-primary")} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {isDark ? (
+                <Sun className="w-5 h-5 text-warning" />
+              ) : (
+                <Moon className="w-5 h-5 text-primary" />
+              )}
             </motion.button>
 
-            {/* Auth Buttons / User Menu */}
+            {/* User Menu */}
             <div className="hidden md:flex items-center gap-2">
               {isAuthenticated ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline" className={cn("gap-2", isScrolled ? "bg-white/20 border-white/30 text-white hover:bg-white/30" : "border-gray-300 text-gray-700 hover:bg-gray-100")}>
+                    <Button variant="outline" className={`gap-2 ${noFocusRing}`}>
                       {isSupervisor ? (
-                        <Shield className={cn("w-4 h-4", isScrolled ? "text-white" : "text-primary")} />
+                        <Shield className="w-4 h-4 text-primary" />
                       ) : (
-                        <GraduationCap className={cn("w-4 h-4", isScrolled ? "text-white" : "text-primary")} />
+                        <GraduationCap className="w-4 h-4 text-primary" />
                       )}
-                      <span className="max-w-[100px] truncate">{user?.name}</span>
+                      <span className="max-w-[120px] truncate">{user?.name}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-48">
                     <div className="px-2 py-1.5">
                       <p className="text-sm font-medium">{user?.name}</p>
-                      <p className="text-xs text-muted-foreground capitalize">
-                        {user?.role}
-                      </p>
+                      <p className="text-xs text-muted-foreground capitalize">{user?.role}</p>
                     </div>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout} className="text-destructive cursor-pointer">
+                    <DropdownMenuItem
+                      onClick={handleLogout}
+                      className="text-destructive cursor-pointer"
+                    >
                       <LogOut className="w-4 h-4 mr-2" />
                       Logout
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
-                <Link to="/register">
-                  <Button variant="ghost" className={cn("font-medium", isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100")}>
-                    Register
+                <Link to="/login" className={noFocusRing}>
+                  <Button variant="ghost" className={noFocusRing}>
+                    Login
                   </Button>
                 </Link>
               )}
@@ -192,13 +179,9 @@ export function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={cn("md:hidden p-2 rounded-lg transition-colors", isScrolled ? "bg-white/20 hover:bg-white/30 text-white" : "bg-gray-100 hover:bg-gray-200 text-gray-700")}
+              className={`md:hidden p-2 rounded-lg bg-secondary hover:bg-secondary/80 ${noFocusRing}`}
             >
-              {isMobileMenuOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -207,89 +190,47 @@ export function Navbar() {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className={cn("md:hidden overflow-hidden", isScrolled ? "bg-primary/80" : "bg-white border-t border-gray-200")}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="md:hidden bg-[#F0F0DB] dark:bg-[#2e3b63] p-4 rounded-b-lg shadow-lg mt-1 flex flex-col gap-2"
             >
-              <div className="py-4 space-y-2">
-                {isAuthenticated ? (
-                  <>
-                    {navLinks.map((link) => (
-                      <Link
-                        key={link.path}
-                        to={link.path}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={cn(
-                          "block px-4 py-3 rounded-lg transition-all duration-200",
-                          location.pathname === link.path && "nav-link-active bg-primary/10",
-                          isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100"
-                        )}
-                      >
-                        {link.name}
-                      </Link>
-                    ))}
-
+              {isAuthenticated ? (
+                <>
+                  {navLinks.map((link) => (
                     <Link
-                      to="/payments"
+                      key={link.path}
+                      to={link.path}
+                      className={linkClasses(link.path)}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        "block px-4 py-3 rounded-lg transition-all duration-200",
-                        location.pathname === "/payments" && "nav-link-active bg-primary/10",
-                        isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100"
-                      )}
                     >
-                      Payments
+                      {link.name}
                     </Link>
+                  ))}
 
+                  <Link
+                    to="/payments"
+                    className={linkClasses("/payments")}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Payments
+                  </Link>
+
+                  {isSupervisor && (
                     <Link
                       to="/notices"
+                      className={linkClasses("/notices")}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        "block px-4 py-3 rounded-lg transition-all duration-200",
-                        location.pathname === "/notices" && "nav-link-active bg-primary/10",
-                        isScrolled ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-gray-100"
-                      )}
                     >
                       Notices
                     </Link>
-
-                    <div className="pt-4">
-                      <div className={cn("px-4 py-2 rounded-lg flex items-center gap-2", isScrolled ? "bg-white/20" : "bg-gray-100")}>
-                        {isSupervisor ? (
-                          <Shield className={cn("w-4 h-4", isScrolled ? "text-white" : "text-primary")} />
-                        ) : (
-                          <GraduationCap className={cn("w-4 h-4", isScrolled ? "text-white" : "text-primary")} />
-                        )}
-                        <div>
-                          <p className={cn("text-sm font-medium", isScrolled ? "text-white" : "text-gray-900")} >{user?.name}</p>
-                          <p className={cn("text-xs capitalize", isScrolled ? "text-white/70" : "text-muted-foreground")} >{user?.role}</p>
-                        </div>
-                      </div>
-                      <Button 
-                        variant="outline" 
-                        className={cn("w-full text-destructive", isScrolled ? "bg-white/20 border-white/30 hover:bg-white/30" : "border-gray-300 hover:bg-gray-100")}
-                        onClick={() => {
-                          handleLogout();
-                          setIsMobileMenuOpen(false);
-                        }}
-                      >
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Logout
-                      </Button>
-                    </div>
-                  </>
-                ) : (
-                  <div className="py-4 px-4">
-                    <Link to="/register" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Button variant="outline" className="w-full">
-                        Register
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-              </div>
+                  )}
+                </>
+              ) : (
+                <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button className="w-full">Login</Button>
+                </Link>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
