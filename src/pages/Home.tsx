@@ -134,94 +134,152 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-secondary/30">
-        <div className="container mx-auto px-4">
+<section className="py-20 bg-secondary/30">
+  <div className="container mx-auto px-4">
+
+    {/* Section Heading */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="text-center mb-16"
+    >
+      <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#2e3b63]">
+  Everything You Need
+</h2>
+
+      <p className="text-muted-foreground max-w-2xl mx-auto">
+        Our system provides all the tools necessary for efficient hall management
+      </p>
+    </motion.div>
+
+    {/* Features Section */}
+<section className="py-5 bg-secondary/30">
+  {/* <div className="container mx-auto px-4"> */}
+
+    {/* Section Heading */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="text-center mb-16"
+    >
+    </motion.div>
+
+    {/* Feature Cards */}
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((feature, index) => (
+        <motion.div
+          key={feature.title}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{
+            y: -10,
+            scale: 1.05,
+            transition: { duration: 0.3, ease: "easeOut" },
+          }}
+          viewport={{ once: true }}
+          className="group relative overflow-hidden rounded-2xl p-6 cursor-pointer
+                     bg-[#F0F0DB] shadow-md transition-all duration-300
+                     hover:bg-[#2e3b63]"
+        >
+          {/* Icon */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-16"
+            className="w-12 h-12 rounded-xl flex items-center justify-center mb-4
+                       bg-[#2e3b63] text-white transition-all duration-300"
+            whileHover={{
+              backgroundColor: "#FACC15",
+              color: "#1D546D",
+              y: -2,
+              rotate: 6,
+              transition: { duration: 0.3 },
+            }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Everything You Need</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our system provides all the tools necessary for efficient hall management
-            </p>
+            <feature.icon className="w-6 h-6" />
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.12 }}
-                className="relative overflow-hidden rounded-2xl p-6 transform transition-all hover:scale-[1.02] group bg-transparent"
-              >
-                <div
-                  className={`absolute -inset-1 bg-gradient-to-br ${featureColors[index % featureColors.length]} opacity-90 blur-2xl scale-105 transform transition-transform duration-500 group-hover:scale-110`}
-                />
-                <div className="relative z-10 bg-transparent">
-                  <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-gradient-to-br ${featureColors[index % featureColors.length]} text-white shadow-lg transform transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6`}
-                  >
-                    <feature.icon className="w-6 h-6 transition-transform duration-500 group-hover:rotate-12" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2 text-white">{feature.title}</h3>
-                  <p className="text-white/90">{feature.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-primary p-8 md:p-16 text-center"
+          {/* Title */}
+          <h3
+            className="text-xl font-bold mb-2 text-[#2e3b63]
+                       transition-colors duration-300 group-hover:text-white"
           >
-            <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">Ready to Get Started?</h2>
-              <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-                Join our hall management system today and experience seamless accommodation management.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/register">
-                  <Button size="lg" variant="secondary" className="text-base px-8 gap-2">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Register Now
-                  </Button>
-                </Link>
-                <Link to="/contact">
-                  <Button size="lg" variant="outline" className="text-base px-8 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                    Contact Us
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
+            {feature.title}
+          </h3>
+
+          {/* Description */}
+          <p
+            className="text-[#1D546D]/80 font-medium
+                       transition-colors duration-300 group-hover:text-white"
+          >
+            {feature.description}
+          </p>
+        </motion.div>
+      ))}
+    </div>
+  {/* </div> */}
+</section>
+
+  </div>
+</section>
+     
+{/* CTA Section */}
+<section className="py-0">
+  <div className="container mx-auto px-4">
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#2e3b63] via-[#3b4a7a] to-[#5c6b9f] p-8 md:p-16 text-center shadow-lg"
+    >
+      <div className="relative z-10">
+        {/* Heading */}
+        <motion.h2
+          className="text-3xl md:text-4xl font-bold text-white mb-4"
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.3 }}
+        >
+          Ready to Get Started?
+        </motion.h2>
+
+        {/* Description */}
+        <p className="text-white/80 mb-8 max-w-xl mx-auto">
+          Join our hall management system today and experience seamless accommodation management.
+        </p>
+
+        {/* Button */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link to="/contact">
+            <motion.button
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-3 text-base font-medium border-2 border-white text-white rounded-lg bg-white/10 backdrop-blur-sm hover:bg-white hover:text-[#2e3b63] transition-all duration-300 shadow-md"
+            >
+              Contact Us
+            </motion.button>
+          </Link>
         </div>
-      </section>
+      </div>
+    </motion.div>
+  </div>
+</section>
 
       {/* Footer */}
-      <footer className="py-8 border-t border-border">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-primary" />
-              <span className="font-semibold text-gradient">Amar Hall</span>
-            </div>
-            <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Amar Hall. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+<footer className="py-8 border-t border-border">
+  <div className="container mx-auto px-4">
+    <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="flex items-center gap-2">
+        <Building2 className="w-5 h-5 text-[#2e3b63]" />
+        <span className="font-semibold text-[#2e3b63]">Amar Hall</span>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        © {new Date().getFullYear()} Amar Hall. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
     </div>
   );
 }

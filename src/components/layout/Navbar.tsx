@@ -64,9 +64,13 @@ export function Navbar() {
     cn(
       `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${noFocusRing}`,
       isScrolled
-        ? "text-white hover:text-yellow-300 bg-transparent"
-        : "text-[#2e3b63] hover:text-primary bg-transparent",
-      location.pathname === path ? (isScrolled ? "text-yellow-300" : "text-primary") : ""
+        ? "text-white hover:text-yellow-300"
+        : "text-[#2e3b63] hover:text-primary",
+      location.pathname === path
+        ? isScrolled
+          ? "text-yellow-300"
+          : "text-primary"
+        : ""
     );
 
   return (
@@ -78,52 +82,61 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-full">
-          {/* Logo */}
-          <Link to="/" className={`flex items-center gap-2 group ${noFocusRing}`}>
-  <motion.div whileHover={{ scale: 1.05 }}>
-    <img
-      src="/banner.png"
-      className={cn(
-        "object-contain transition-all duration-300 drop-shadow-sm",
-        isScrolled ? "w-15 h-15" : "w-15 h-15"
-      )}
-    />
-  </motion.div>
-  <motion.span
-    className={cn(
-      "font-bold text-xl transition-all duration-300",
-      isScrolled ? "text-white text-lg" : "text-[#2e3b63] text-xl"
-    )}
-    whileHover={{ scale: 1.05 }}
-  >
 
-  </motion.span>
+          {/* LOGO */}
+<Link to="/" className={`flex items-center ${noFocusRing}`}>
+  {!isAuthenticated ? (
+    /* BEFORE LOGIN → TEXT LOGO */
+    <motion.span
+      whileHover={{ scale: 1.05 }}
+      className={cn(
+        "font-extrabold tracking-wide transition-all duration-300 select-none",
+        isScrolled
+          ? "text-white text-2xl"
+          : "text-[#2e3b63] text-3xl md:text-4xl"
+      )}
+    >
+      Amar Hall
+    </motion.span>
+  ) : (
+    /* AFTER LOGIN → ORIGINAL IMAGE LOGO */
+    <motion.div whileHover={{ scale: 1.05 }}>
+      <img
+        src="/banner.png"
+        alt="Logo"
+        className="object-contain w-15 h-12 transition-all duration-300 drop-shadow-sm"
+      />
+    </motion.div>
+  )}
 </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-2">
-            {isAuthenticated &&
-              navLinks.map((link) => (
+          {/* Spacer when NOT logged in */}
+          {!isAuthenticated && <div className="flex-1" />}
+
+          {/* Desktop Navigation (Only After Login) */}
+          {isAuthenticated && (
+            <div className="hidden md:flex items-center gap-2">
+              {navLinks.map((link) => (
                 <Link key={link.path} to={link.path} className={linkClasses(link.path)}>
                   {link.name}
                 </Link>
               ))}
 
-            {isAuthenticated && (
               <Link to="/payments" className={linkClasses("/payments")}>
                 Payments
               </Link>
-            )}
 
-            {isAuthenticated && isSupervisor && (
-              <Link to="/notices" className={linkClasses("/notices")}>
-                Notices
-              </Link>
-            )}
-          </div>
+              {isSupervisor && (
+                <Link to="/notices" className={linkClasses("/notices")}>
+                  Notices
+                </Link>
+              )}
+            </div>
+          )}
 
-          {/* Right Side */}
+          {/* RIGHT SIDE */}
           <div className="flex items-center gap-2">
+
             {/* Theme Toggle */}
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -138,7 +151,7 @@ export function Navbar() {
               )}
             </motion.button>
 
-            {/* User Menu */}
+            {/* USER / LOGIN */}
             <div className="hidden md:flex items-center gap-2">
               {isAuthenticated ? (
                 <DropdownMenu>
@@ -152,12 +165,17 @@ export function Navbar() {
                       <span className="max-w-[120px] truncate">{user?.name}</span>
                     </Button>
                   </DropdownMenuTrigger>
+
                   <DropdownMenuContent align="end" className="w-48">
                     <div className="px-2 py-1.5">
                       <p className="text-sm font-medium">{user?.name}</p>
-                      <p className="text-xs text-muted-foreground capitalize">{user?.role}</p>
+                      <p className="text-xs text-muted-foreground capitalize">
+                        {user?.role}
+                      </p>
                     </div>
+
                     <DropdownMenuSeparator />
+
                     <DropdownMenuItem
                       onClick={handleLogout}
                       className="text-destructive cursor-pointer"
@@ -168,67 +186,72 @@ export function Navbar() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
-                <Link to="/login" className={noFocusRing}>
-                  <Button variant="ghost" className={noFocusRing}>
+                <Link to="/login">
+                  <Button
+                    className={cn(
+                      "px-5 font-medium rounded-xl transition-all duration-300",
+                      isScrolled
+                        ? "bg-white text-[#2e3b63] hover:bg-yellow-300"
+                        : "bg-[#2e3b63] text-white hover:bg-[#1f2a4d]"
+                    )}
+                  >
                     Login
                   </Button>
                 </Link>
               )}
             </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`md:hidden p-2 rounded-lg bg-secondary hover:bg-secondary/80 ${noFocusRing}`}
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            {/* MOBILE MENU BUTTON */}
+            {isAuthenticated && (
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className={`md:hidden p-2 rounded-lg bg-secondary ${noFocusRing}`}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* MOBILE MENU */}
         <AnimatePresence>
-          {isMobileMenuOpen && (
+          {isMobileMenuOpen && isAuthenticated && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               className="md:hidden bg-[#F0F0DB] dark:bg-[#2e3b63] p-4 rounded-b-lg shadow-lg mt-1 flex flex-col gap-2"
             >
-              {isAuthenticated ? (
-                <>
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.path}
-                      to={link.path}
-                      className={linkClasses(link.path)}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={linkClasses(link.path)}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))}
 
-                  <Link
-                    to="/payments"
-                    className={linkClasses("/payments")}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Payments
-                  </Link>
+              <Link
+                to="/payments"
+                className={linkClasses("/payments")}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Payments
+              </Link>
 
-                  {isSupervisor && (
-                    <Link
-                      to="/notices"
-                      className={linkClasses("/notices")}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      Notices
-                    </Link>
-                  )}
-                </>
-              ) : (
-                <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button className="w-full">Login</Button>
+              {isSupervisor && (
+                <Link
+                  to="/notices"
+                  className={linkClasses("/notices")}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Notices
                 </Link>
               )}
             </motion.div>

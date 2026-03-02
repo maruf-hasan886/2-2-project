@@ -115,142 +115,134 @@ export function Chatbot() {
 
   return (
     <>
-      {/* Floating Button */}
-      <motion.button
-        onClick={() => setIsOpen(true)}
-        className={cn(
-          "fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg",
-          "flex items-center justify-center chatbot-pulse",
-          isOpen && "hidden"
-        )}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        aria-label="Open chat"
-      >
-        <MessageCircle className="w-6 h-6" />
-      </motion.button>
+    {/* Floating Button */}
+<motion.button
+  onClick={() => setIsOpen(true)}
+  className={cn(
+    "fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#2e3b63] shadow-lg flex items-center justify-center text-white",
+    "cursor-pointer transition-all duration-300",
+    isOpen && "hidden"
+  )}
+  whileHover={{ scale: 1.1 }}
+  whileTap={{ scale: 0.95 }}
+  aria-label="Open chat"
+>
+  <MessageCircle className="w-6 h-6" />
+</motion.button>
 
-      {/* Chat Panel */}
-      <AnimatePresence>
-        {isOpen && (
+{/* Chat Panel */}
+<AnimatePresence>
+  {isOpen && (
+    <motion.div
+      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 20, scale: 0.95 }}
+      transition={{ duration: 0.2 }}
+      className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] h-[600px] max-h-[calc(100vh-6rem)] flex flex-col rounded-2xl overflow-hidden shadow-2xl bg-[#2e3b63] text-white"
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between p-4 border-b border-[#1a2a4a] bg-[#2e3b63]">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-[#1a2a4a]/30 flex items-center justify-center">
+            <Bot className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">HallHelp</h3>
+            <p className="text-xs text-white/70">AI Assistant</p>
+          </div>
+        </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setIsOpen(false)}
+          className="rounded-full text-white"
+        >
+          <X className="w-5 h-5" />
+        </Button>
+      </div>
+
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+        {messages.map((message, index) => (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] h-[600px] max-h-[calc(100vh-6rem)] flex flex-col glass-card rounded-2xl overflow-hidden shadow-2xl"
+            key={message.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.05 }}
+            className={cn(
+              "flex gap-3",
+              message.role === "user" && "flex-row-reverse"
+            )}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-border bg-primary/5">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">HallHelp</h3>
-                  <p className="text-xs text-muted-foreground">AI Assistant</p>
-                </div>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsOpen(false)}
-                className="rounded-full"
-              >
-                <X className="w-5 h-5" />
-              </Button>
-            </div>
-
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
-              {messages.map((message, index) => (
-                <motion.div
-                  key={message.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  className={cn(
-                    "flex gap-3",
-                    message.role === "user" && "flex-row-reverse"
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "w-8 h-8 rounded-full flex items-center justify-center shrink-0",
-                      message.role === "assistant"
-                        ? "bg-primary/10 text-primary"
-                        : "bg-secondary text-foreground"
-                    )}
-                  >
-                    {message.role === "assistant" ? (
-                      <Bot className="w-4 h-4" />
-                    ) : (
-                      <User className="w-4 h-4" />
-                    )}
-                  </div>
-                  <div
-                    className={cn(
-                      "max-w-[80%] p-3 rounded-2xl text-sm whitespace-pre-wrap",
-                      message.role === "assistant"
-                        ? "bg-secondary text-foreground rounded-tl-sm"
-                        : "bg-primary text-primary-foreground rounded-tr-sm"
-                    )}
-                  >
-                    {message.content}
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* Typing Indicator */}
-              {isTyping && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex gap-3"
-                >
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Bot className="w-4 h-4 text-primary" />
-                  </div>
-                  <div className="bg-secondary p-3 rounded-2xl rounded-tl-sm">
-                    <div className="flex gap-1">
-                      <span className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-typing-dot" />
-                      <span className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-typing-dot" />
-                      <span className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-typing-dot" />
-                    </div>
-                  </div>
-                </motion.div>
+            <div
+              className={cn(
+                "w-8 h-8 rounded-full flex items-center justify-center shrink-0",
+                message.role === "assistant"
+                  ? "bg-[#1a2a4a]/50 text-white"
+                  : "bg-white text-[#2e3b63]"
               )}
-              <div ref={messagesEndRef} />
+            >
+              {message.role === "assistant" ? <Bot className="w-4 h-4" /> : <User className="w-4 h-4" />}
             </div>
+            <div
+              className={cn(
+                "max-w-[80%] p-3 rounded-2xl text-sm whitespace-pre-wrap",
+                message.role === "assistant"
+                  ? "bg-[#1a2a4a]/40 text-white rounded-tl-sm"
+                  : "bg-white text-[#2e3b63] rounded-tr-sm"
+              )}
+            >
+              {message.content}
+            </div>
+          </motion.div>
+        ))}
 
-            {/* Input */}
-            <div className="p-4 border-t border-border bg-card/50">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleSend();
-                }}
-                className="flex gap-2"
-              >
-                <Input
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Type your message..."
-                  className="flex-1 bg-secondary border-0 focus-visible:ring-1 focus-visible:ring-primary"
-                />
-                <Button
-                  type="submit"
-                  size="icon"
-                  disabled={!input.trim() || isTyping}
-                  className="shrink-0 glow-button"
-                >
-                  <Send className="w-4 h-4" />
-                </Button>
-              </form>
+        {/* Typing Indicator */}
+        {isTyping && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#1a2a4a]/50 flex items-center justify-center">
+              <Bot className="w-4 h-4 text-white" />
+            </div>
+            <div className="bg-[#1a2a4a]/30 p-3 rounded-2xl rounded-tl-sm">
+              <div className="flex gap-1">
+                <span className="w-2 h-2 bg-white rounded-full animate-typing-dot" />
+                <span className="w-2 h-2 bg-white rounded-full animate-typing-dot" />
+                <span className="w-2 h-2 bg-white rounded-full animate-typing-dot" />
+              </div>
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Input */}
+      <div className="p-4 border-t border-[#1a2a4a] bg-[#2e3b63]/80 backdrop-blur-sm">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSend();
+          }}
+          className="flex gap-2"
+        >
+          <Input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Type your message..."
+            className="flex-1 bg-[#1a2a4a]/20 border border-white text-white focus-visible:ring-1 focus-visible:ring-white"
+          />
+          <Button
+            type="submit"
+            size="icon"
+            disabled={!input.trim() || isTyping}
+            className="shrink-0 bg-white text-[#2e3b63] hover:bg-[#e5e5e5] transition-all duration-300"
+          >
+            <Send className="w-4 h-4" />
+          </Button>
+        </form>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
     </>
   );
 }
