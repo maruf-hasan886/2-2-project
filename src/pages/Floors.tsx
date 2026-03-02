@@ -49,14 +49,14 @@ export default function Floors() {
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
 
   // Colorful gradients for floor cards
-  const cardGradients = [
-    "linear-gradient(135deg,#ff9a9e 0%,#fecfef 100%)",
-    "linear-gradient(135deg,#a18cd1 0%,#fbc2eb 100%)",
-    "linear-gradient(135deg,#f6d365 0%,#fda085 100%)",
-    "linear-gradient(135deg,#84fab0 0%,#8fd3f4 100%)",
-    "linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%)",
-    "linear-gradient(135deg,#cfd9df 0%,#e2ebf0 100%)",
-  ];
+ const cardGradients = [
+  "#7F8CAA",
+  "#7F8CAA",
+  "#7F8CAA",
+  "#7F8CAA",
+  "#7F8CAA",
+  "#7F8CAA",
+];
 
   // Set default selected block
   useEffect(() => {
@@ -108,7 +108,7 @@ export default function Floors() {
   return (
     <div className="min-h-screen py-8">
       <div className="container mx-auto px-4">
-        {/* Header */}
+       
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -137,10 +137,14 @@ export default function Floors() {
                     <DoorOpen className="w-4 h-4" />
                     Add Room
                   </Button>
-                  <Button className="glow-button gap-2 admin-only" onClick={() => handleAdminAction(() => setIsAddFloorOpen(true))}>
-                    <Plus className="w-4 h-4" />
-                    Add Floor
-                  </Button>
+                <Button
+  className="glow-button gap-2 admin-only"
+  style={{ backgroundColor: "#547792", color: "#fff" }} 
+  onClick={() => handleAdminAction(() => setIsAddFloorOpen(true))}
+>
+  <Plus className="w-4 h-4" />
+  Add Floor
+</Button>
                 </>
               )}
             </div>

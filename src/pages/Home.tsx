@@ -92,7 +92,7 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-6xl font-bold mb-4 text-white"
           >
-            Welcome to <span className="text-gradient">JU Hall Management</span>
+            Welcome to <span className="text-gradient">Amar Hall</span>
           </motion.h1>
 
           <motion.div

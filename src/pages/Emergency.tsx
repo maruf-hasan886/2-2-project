@@ -51,10 +51,10 @@ export default function Emergency() {
   const { user } = useAuth();
 
   const cardGradients = [
-    "linear-gradient(135deg,#ff9a9e 0%,#fecfef 100%)",
-    "linear-gradient(135deg,#a18cd1 0%,#fbc2eb 100%)",
-    "linear-gradient(135deg,#f6d365 0%,#fda085 100%)",
-    "linear-gradient(135deg,#84fab0 0%,#8fd3f4 100%)",
+    "#E5E3D4",
+    "#E5E3D4",
+    "#E5E3D4",
+    "#E5E3D4",
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -62,12 +62,10 @@ export default function Emergency() {
     setIsSubmitting(true);
 
     try {
-      // Extract room and floor from location (e.g., "Room 101, Ground Floor")
       const locationParts = location.split(",").map(s => s.trim());
       const roomNumber = locationParts[0] || location;
       const floor = locationParts[1] || "Unknown";
 
-      // Send emergency email
       const { data, error } = await supabase.functions.invoke("send-emergency-email", {
         body: {
           studentName: user?.name || "Unknown Student",
@@ -78,7 +76,6 @@ export default function Emergency() {
       });
 
       if (error) {
-        console.error("Error sending emergency email:", error);
         toast({
           title: "Email Failed",
           description: "Emergency request submitted but email notification failed.",
@@ -93,7 +90,6 @@ export default function Emergency() {
 
       setIsSubmitted(true);
     } catch (error) {
-      console.error("Error:", error);
       toast({
         title: "Emergency Request Submitted",
         description: "Help is on the way. Stay calm and stay where you are.",
@@ -121,13 +117,13 @@ export default function Emergency() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+          <div className="flex items-center gap-2 text-sm text-black font-bold mb-2">
             <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
-            <span className="text-foreground">Emergency</span>
+            <span className="text-black">Emergency</span>
           </div>
-          <h1 className="text-3xl font-bold mb-2">Emergency Services</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-3xl font-bold mb-2 text-black">Emergency Services</h1>
+          <p className="text-black">
             Request immediate assistance or find emergency contacts
           </p>
         </motion.div>
@@ -139,14 +135,14 @@ export default function Emergency() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <div className="p-6 rounded-2xl text-white overflow-hidden shadow-lg" style={{ background: cardGradients[0] }}>
+            <div className="p-6 rounded-2xl text-black overflow-hidden shadow-lg" style={{ background: cardGradients[0] }}>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-                  <Ambulance className="w-6 h-6 text-white" />
+                  <Ambulance className="w-6 h-6 text-black" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold">Request Emergency Help</h2>
-                  <p className="text-sm text-white/90">Submit a request for immediate assistance</p>
+                  <h2 className="text-xl font-bold text-black">Request Emergency Help</h2>
+                  <p className="text-sm text-black">Submit a request for immediate assistance</p>
                 </div>
               </div>
 
@@ -159,28 +155,28 @@ export default function Emergency() {
                   <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-success/10 flex items-center justify-center">
                     <CheckCircle2 className="w-8 h-8 text-success" />
                   </div>
-                  <h3 className="text-xl font-bold mb-2">Help is on the way!</h3>
-                  <p className="text-muted-foreground mb-6">
+                  <h3 className="text-xl font-bold mb-2 text-black">Help is on the way!</h3>
+                  <p className="text-black mb-6">
                     Your emergency request has been submitted and the supervisor has been notified via email.
                     Stay calm and stay where you are. Our team will contact you shortly.
                   </p>
-                  <Button onClick={handleReset} variant="outline">
+                  <Button onClick={handleReset} variant="outline" className="text-black">
                     Submit Another Request
                   </Button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">
+                    <label className="block text-sm font-bold mb-2 text-black">
                       Emergency Type *
                     </label>
                     <Select value={emergencyType} onValueChange={setEmergencyType} required>
-                      <SelectTrigger className="h-12 bg-white/10 border-0 text-white">
+                      <SelectTrigger className="h-12 bg-white/10 border-0 text-black">
                         <SelectValue placeholder="Select emergency type" />
                       </SelectTrigger>
                       <SelectContent>
                         {emergencyTypes.map((type) => (
-                          <SelectItem key={type.value} value={type.value}>
+                          <SelectItem key={type.value} value={type.value} className="font-bold text-black">
                             <span className="flex items-center gap-2">
                               <span>{type.icon}</span>
                               {type.label}
@@ -192,7 +188,7 @@ export default function Emergency() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">
+                    <label className="block text-sm mb-2 text-black">
                       Your Location *
                     </label>
                     <Input
@@ -200,12 +196,12 @@ export default function Emergency() {
                       required
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      className="h-12 bg-white/10 border-0 text-white"
+                      className="h-12 bg-white/10 border-0 text-black font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">
+                    <label className="block text-sm mb-2 text-black">
                       Contact Number *
                     </label>
                     <Input
@@ -214,12 +210,12 @@ export default function Emergency() {
                       required
                       value={contactNumber}
                       onChange={(e) => setContactNumber(e.target.value)}
-                      className="h-12 bg-white/10 border-0 text-white"
+                      className="h-12 bg-white/10 border-0 text-black"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">
+                    <label className="block text-sm mb-2 text-black">
                       Description
                     </label>
                     <Textarea
@@ -227,14 +223,18 @@ export default function Emergency() {
                       rows={4}
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      className="bg-white/10 border-0 resize-none text-white"
+                      className="bg-white/10 border-0 resize-none text-black"
                     />
                   </div>
 
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-14 text-lg emergency-button"
+                    className="w-full h-14 text-lg"
+                    style={{
+                      backgroundColor: "#213448", 
+                      color: "#fff",
+                    }}
                   >
                     {isSubmitting ? (
                       <>
@@ -260,14 +260,14 @@ export default function Emergency() {
             transition={{ delay: 0.2 }}
             className="space-y-6"
           >
-            <div className="p-6 rounded-2xl text-white overflow-hidden shadow-lg" style={{ background: cardGradients[1] }}>
+            <div className="p-6 rounded-2xl text-black overflow-hidden shadow-lg" style={{ background: cardGradients[1] }}>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-                  <Phone className="w-6 h-6 text-white" />
+                  <Phone className="w-6 h-6 text-black" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold">Emergency Contacts</h2>
-                  <p className="text-sm text-white/90">Quick access to important numbers</p>
+                  <h2 className="text-xl font-bold text-black">Emergency Contacts</h2>
+                  <p className="text-sm text-black font-bold">Quick access to important numbers</p>
                 </div>
               </div>
 
@@ -279,16 +279,16 @@ export default function Emergency() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 + index * 0.1 }}
-                    className="flex items-center justify-between p-4 rounded-xl bg-white/10 hover:bg-white/20 transition-colors group text-white"
+                    className="flex items-center justify-between p-4 rounded-xl bg-white/10 hover:bg-white/20 transition-colors group text-black font-bold"
                   >
                     <div>
-                      <p className="font-medium group-hover:text-white transition-colors">
+                      <p className="font-bold group-hover:text-black transition-colors">
                         {contact.name}
                       </p>
-                      <p className="text-sm text-white/90">{contact.phone}</p>
+                      <p className="text-sm text-black">{contact.phone}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-success flex items-center gap-1">
+                      <span className="text-xs text-success flex items-center gap-1 font-bold">
                         <Clock className="w-3 h-3" />
                         {contact.available}
                       </span>
@@ -302,30 +302,30 @@ export default function Emergency() {
             </div>
 
             {/* Safety Tips */}
-            <div className="p-6 rounded-2xl text-white overflow-hidden shadow-lg" style={{ background: cardGradients[2] }}>
+            <div className="p-6 rounded-2xl text-black overflow-hidden shadow-lg" style={{ background: cardGradients[2] }}>
               <div className="flex items-center gap-3 mb-4">
-                <Shield className="w-6 h-6 text-white" />
-                <h3 className="font-semibold">Safety Tips</h3>
+                <Shield className="w-6 h-6 text-black" />
+                <h3 className="font-bold text-black">Safety Tips</h3>
               </div>
-              <ul className="space-y-2 text-sm text-white/90">
+              <ul className="space-y-2 text-sm text-black font-bold">
                 <li className="flex items-start gap-2">
-                  <span className="text-white mt-1">•</span>
+                  <span className="text-black mt-1">•</span>
                   Stay calm and assess the situation before calling
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-white mt-1">•</span>
+                  <span className="text-black mt-1">•</span>
                   Know your exact location (room number, floor)
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-white mt-1">•</span>
+                  <span className="text-black mt-1">•</span>
                   Follow emergency exit routes during evacuations
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-white mt-1">•</span>
+                  <span className="text-black mt-1">•</span>
                   Keep emergency contacts saved on your phone
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-white mt-1">•</span>
+                  <span className="text-black mt-1">•</span>
                   Report any safety hazards to hall administration
                 </li>
               </ul>

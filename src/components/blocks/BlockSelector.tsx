@@ -52,20 +52,21 @@ export function BlockSelector({
             className="relative group"
           >
             <button
-              onClick={() => onSelectBlock(block.id)}
-              className={cn(
-                "px-4 py-2 rounded-lg font-medium transition-all duration-200",
-                "border hover:border-primary/50",
-                selectedBlockId === block.id
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-secondary/50 hover:bg-secondary border-transparent"
-              )}
-            >
-              <span>Block {block.name}</span>
-              {block.description && (
-                <span className="ml-2 text-xs opacity-70">({block.description})</span>
-              )}
-            </button>
+  onClick={() => onSelectBlock(block.id)}
+  style={{
+    backgroundColor: selectedBlockId === block.id ? "#213448" : undefined,
+    color: selectedBlockId === block.id ? "#fff" : undefined,
+  }}
+  className={cn(
+    "px-4 py-2 rounded-lg font-medium transition-all duration-200",
+    "border hover:border-primary/50",
+    selectedBlockId === block.id
+      ? "border-primary"
+      : "bg-secondary/50 border-transparent hover:bg-secondary"
+  )}
+>
+  <span>Block {block.name}</span>
+</button>
             
             {isSupervisor && selectedBlockId === block.id && (
               <motion.div

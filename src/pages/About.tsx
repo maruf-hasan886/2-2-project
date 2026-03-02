@@ -41,14 +41,15 @@ const stats = [
 ];
 
 export default function About() {
-  const cardGradients = [
-    "linear-gradient(135deg,#84fab0 0%,#8fd3f4 100%)",
-    "linear-gradient(135deg,#f6d365 0%,#fda085 100%)",
-    "linear-gradient(135deg,#a18cd1 0%,#fbc2eb 100%)",
-    "linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%)",
+  const cardBackgrounds = [
+    "#E5E3D4",
+    "#E5E3D4",
+    "#E5E3D4",
+    "#E5E3D4",
   ];
+
   return (
-    <div className="min-h-screen py-8">
+    <div className="min-h-screen py-8 bg-gray-50">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -56,10 +57,10 @@ export default function About() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+          <div className="flex items-center gap-2 text-sm font-bold text-black mb-2">
             <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
-            <span className="text-foreground">About Us</span>
+            <span className="text-black">About Us</span>
           </div>
         </motion.div>
 
@@ -70,15 +71,11 @@ export default function About() {
           transition={{ delay: 0.1 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-            <Building2 className="w-4 h-4" />
-            University Hall Management
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            About <span className="text-gradient">HallHub</span>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-black">
+            About <span className="font-bold text-black">Amar Hall</span>
           </h1>
-          <p className="text-lg text-muted-foreground">
-            HallHub is a modern hall management system designed to streamline accommodation 
+          <p className="text-lg text-black">
+            Amar Hall is a modern hall management system designed to streamline accommodation 
             services for university students. We provide a safe, comfortable, and supportive 
             environment for students to focus on their academic journey.
           </p>
@@ -92,9 +89,13 @@ export default function About() {
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
         >
           {stats.map((stat, index) => (
-            <div key={stat.label} className="p-6 rounded-2xl text-white text-center shadow-lg" style={{ background: cardGradients[index % cardGradients.length] }}>
-              <div className="text-3xl font-bold mb-1">{stat.value}</div>
-              <div className="text-sm text-white/90">{stat.label}</div>
+            <div
+              key={stat.label}
+              className="p-6 rounded-2xl shadow-lg text-center"
+              style={{ background: cardBackgrounds[index % cardBackgrounds.length] }}
+            >
+              <div className="text-3xl font-bold text-black mb-1">{stat.value}</div>
+              <div className="text-sm font-bold text-black">{stat.label}</div>
             </div>
           ))}
         </motion.div>
@@ -105,14 +106,14 @@ export default function About() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="p-8 rounded-2xl text-white shadow-lg"
-            style={{ background: cardGradients[0] }}
+            className="p-8 rounded-2xl shadow-lg"
+            style={{ background: cardBackgrounds[0] }}
           >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-              <Target className="w-6 h-6 text-primary" />
+            <div className="w-12 h-12 rounded-xl bg-black/10 flex items-center justify-center mb-4">
+              <Target className="w-6 h-6 text-black" />
             </div>
-            <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
-            <p className="text-muted-foreground leading-relaxed">
+            <h2 className="text-2xl font-bold mb-4 text-black">Our Mission</h2>
+            <p className="text-black leading-relaxed">
               To provide exceptional residential facilities and services that enhance 
               the academic success and personal development of our students. We strive 
               to create a welcoming environment that fosters community, safety, and 
@@ -124,14 +125,14 @@ export default function About() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
-            className="p-8 rounded-2xl text-white shadow-lg"
-            style={{ background: cardGradients[1] }}
+            className="p-8 rounded-2xl shadow-lg"
+            style={{ background: cardBackgrounds[1] }}
           >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-              <Award className="w-6 h-6 text-primary" />
+            <div className="w-12 h-12 rounded-xl bg-black/10 flex items-center justify-center mb-4">
+              <Award className="w-6 h-6 text-black" />
             </div>
-            <h2 className="text-2xl font-bold mb-4">Our Vision</h2>
-            <p className="text-muted-foreground leading-relaxed">
+            <h2 className="text-2xl font-bold mb-4 text-black">Our Vision</h2>
+            <p className="text-black leading-relaxed">
               To be the leading university hall management system, recognized for 
               innovation, student satisfaction, and community excellence. We aim to 
               set new standards in residential life through technology-driven solutions 
@@ -147,7 +148,7 @@ export default function About() {
           transition={{ delay: 0.5 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-center mb-8">Our Core Values</h2>
+          <h2 className="text-3xl font-bold text-black text-center mb-8">Our Core Values</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, index) => (
               <motion.div
@@ -155,14 +156,14 @@ export default function About() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 + index * 0.1 }}
-                className="p-6 rounded-2xl text-white text-center shadow-lg overflow-hidden"
-                style={{ background: cardGradients[index % cardGradients.length] }}
+                className="p-6 rounded-2xl shadow-lg text-center overflow-hidden"
+                style={{ background: cardBackgrounds[index % cardBackgrounds.length] }}
               >
-                <div className="w-12 h-12 mx-auto rounded-xl bg-white/20 flex items-center justify-center mb-4">
-                  <value.icon className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 mx-auto rounded-xl bg-black/20 flex items-center justify-center mb-4">
+                  <value.icon className="w-6 h-6 text-black" />
                 </div>
-                <h3 className="font-semibold text-lg mb-2">{value.title}</h3>
-                <p className="text-sm text-white/90">{value.description}</p>
+                <h3 className="font-bold text-lg mb-2 text-black">{value.title}</h3>
+                <p className="text-sm  text-black">{value.description}</p>
               </motion.div>
             ))}
           </div>
@@ -173,10 +174,10 @@ export default function About() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
-          className="p-8 rounded-2xl text-white shadow-lg"
-          style={{ background: cardGradients[2] }}
+          className="p-8 rounded-2xl shadow-lg"
+          style={{ background: cardBackgrounds[2] }}
         >
-          <h2 className="text-2xl font-bold mb-6">Our Facilities</h2>
+          <h2 className="text-2xl mb-6 font-boldtext-black">Our Facilities</h2>
           <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
             {[
               "Well-furnished rooms with study areas",
@@ -188,10 +189,10 @@ export default function About() {
               "Regular cleaning and maintenance",
               "24/7 security and CCTV surveillance",
             ].map((facility, index) => (
-              <div key={index} className="flex items-center gap-3 text-white/90">
-                  <div className="w-2 h-2 rounded-full bg-white" />
+              <div key={index} className="flex items-center gap-3 text-black">
+                  <div className="w-2 h-2 rounded-full bg-black" />
                   {facility}
-                </div>
+              </div>
             ))}
           </div>
         </motion.div>
